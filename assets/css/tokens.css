@@ -1,0 +1,62 @@
+/* ==========================================================================
+   TOKENS DE DESIGN — cores, fontes, espaçamentos
+   Altere aqui para mudar a identidade visual do site inteiro.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 500 800;
+  font-display: swap;
+  src: url("../fonts/montserrat-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/inter-latin.woff2") format("woff2");
+}
+
+:root {
+  /* Paleta da marca */
+  --cor-vermelho: #A12C23;          /* institucional, cor principal */
+  --cor-vermelho-promo: #B9181B;    /* chamadas promocionais */
+  --cor-vermelho-escuro: #801616;
+  --cor-azul: #242342;              /* azul-marinho institucional */
+  --cor-amarelo: #FFC600;           /* promoções, uso moderado */
+  --cor-branco: #FFFFFF;
+  --cor-cinza-claro: #F7F7F7;
+  --cor-grafite: #444444;
+
+  /* Cores de apoio */
+  --cor-texto: #2A2A2A;
+  --cor-texto-suave: #5E5E5E;
+  --cor-borda: #E5E5E5;
+  --cor-vermelho-fundo: #FBF1F0;
+  --cor-whatsapp: #25D366;
+  --cor-whatsapp-escuro: #128C4B;
+  --cor-aberto: #1E8E3E;
+  --cor-fechado: #B9181B;
+
+  /* Tipografia */
+  --fonte-titulo: "Montserrat", "Segoe UI", Roboto, Arial, sans-serif;
+  --fonte-texto: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* Medidas */
+  --largura-max: 1200px;
+  --margem-lateral: 16px;
+  --altura-cabecalho: 64px;
+  --raio: 8px;
+  --raio-grande: 14px;
+  --sombra: 0 1px 2px rgba(0, 0, 0, .06), 0 2px 8px rgba(0, 0, 0, .05);
+  --sombra-forte: 0 4px 16px rgba(0, 0, 0, .12);
+  --espaco-secao: 56px;
+}
+
+@media (min-width: 768px) {
+  :root { --margem-lateral: 24px; --espaco-secao: 80px; }
+}
+@media (min-width: 960px) {
+  :root { --altura-cabecalho: 84px; }
+}

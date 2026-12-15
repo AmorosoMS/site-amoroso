@@ -1,0 +1,89 @@
+/* Componentes reutilizáveis: botões, selos, tabelas de horário, status */
+
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 12px 22px;
+  font-family: var(--fonte-titulo); font-weight: 700; font-size: .95rem; letter-spacing: .01em;
+  text-decoration: none; line-height: 1.2; text-align: center;
+  border: 2px solid transparent; border-radius: var(--raio);
+  transition: background-color .15s, color .15s, border-color .15s;
+}
+.botao .icone { width: 20px; height: 20px; }
+.botao--bloco { width: 100%; }
+
+.botao--vermelho { background: var(--cor-vermelho); color: #fff; }
+.botao--vermelho:hover { background: var(--cor-vermelho-escuro); color: #fff; }
+
+.botao--amarelo { background: var(--cor-amarelo); color: var(--cor-azul); }
+.botao--amarelo:hover { background: #FFD43A; color: var(--cor-azul); }
+
+.botao--contorno { background: #fff; color: var(--cor-vermelho); border-color: var(--cor-vermelho); }
+.botao--contorno:hover { background: var(--cor-vermelho-fundo); color: var(--cor-vermelho-escuro); }
+
+.botao--contorno-claro { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .85); }
+.botao--contorno-claro:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+
+.botao--branco { background: #fff; color: var(--cor-vermelho); }
+.botao--branco:hover { background: var(--cor-cinza-claro); color: var(--cor-vermelho-escuro); }
+
+.botao--whatsapp { background: var(--cor-whatsapp-escuro); color: #fff; }
+.botao--whatsapp:hover { background: #0E7340; color: #fff; }
+
+.grupo-botoes { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.selo {
+  display: inline-block; padding: 3px 10px; border-radius: 999px;
+  background: var(--cor-amarelo); color: var(--cor-azul);
+  font-family: var(--fonte-titulo); font-size: .75rem; font-weight: 700; letter-spacing: .02em;
+}
+
+/* Status aberto/fechado */
+.status-ponto { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: currentColor; flex: none; }
+[data-status-horario] { display: inline-flex; align-items: center; gap: 8px; }
+.status.aberto, .hero__quadro-status.aberto { color: var(--cor-aberto); }
+.status.fechado, .hero__quadro-status.fechado { color: var(--cor-fechado); }
+.status, .hero__quadro-status { font-weight: 700; }
+
+/* Tabela de horários */
+.tabela-horarios { width: 100%; font-size: .95rem; }
+.tabela-horarios th, .tabela-horarios td { padding: 7px 0; text-align: left; vertical-align: top; }
+.tabela-horarios th { font-weight: 500; padding-right: 12px; }
+.tabela-horarios td { font-weight: 700; text-align: right; white-space: nowrap; }
+.tabela-horarios tr + tr { border-top: 1px solid var(--cor-borda); }
+.tabela-horarios--rodape tr + tr { border-top-color: rgba(255, 255, 255, .15); }
+
+/* Avisos de datas especiais */
+.avisos { margin-top: 12px; display: grid; gap: 6px; }
+.avisos li {
+  display: flex; align-items: center; gap: 8px; font-size: .88rem; font-weight: 600;
+  background: #FFF6D1; color: var(--cor-azul); padding: 7px 10px; border-radius: 6px;
+}
+.avisos .icone { width: 18px; height: 18px; color: var(--cor-vermelho); }
+
+/* Seções */
+.secao { padding: var(--espaco-secao) 0; }
+.secao--cinza { background: var(--cor-cinza-claro); }
+.secao__cabecalho { margin-bottom: 28px; max-width: 720px; }
+.secao__titulo { font-size: clamp(1.6rem, 4.5vw, 2.25rem); font-weight: 800; color: var(--cor-azul); }
+.secao__titulo::after {
+  content: ""; display: block; width: 56px; height: 4px; margin-top: 12px;
+  background: var(--cor-vermelho); border-radius: 2px;
+}
+.secao__texto { color: var(--cor-texto-suave); font-size: 1.05rem; margin: 0; }
+.secao__sobretitulo {
+  font-family: var(--fonte-titulo); font-weight: 700; font-size: .85rem; text-transform: uppercase;
+  letter-spacing: .08em; color: var(--cor-vermelho); margin-bottom: 8px;
+}
+
+/* Botão flutuante do WhatsApp */
+.whatsapp-flutuante {
+  position: fixed; z-index: 40;
+  right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom));
+  width: 58px; height: 58px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--cor-whatsapp); color: #fff; box-shadow: var(--sombra-forte);
+  transition: transform .15s;
+}
+.whatsapp-flutuante:hover { color: #fff; transform: scale(1.06); }
+.whatsapp-flutuante .icone { width: 32px; height: 32px; }
+body.menu-aberto .whatsapp-flutuante, body.sem-rolagem .whatsapp-flutuante { display: none; }

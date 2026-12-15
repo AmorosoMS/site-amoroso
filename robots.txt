@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://amorososupermercado.com.br/sitemap.xml
